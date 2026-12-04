@@ -1,3 +1,5 @@
+> Maintained in [chirag127/yt-playlist-stats-userscript](https://github.com/chirag127/yt-playlist-stats-userscript). [Install](https://raw.githubusercontent.com/chirag127/yt-playlist-stats-userscript/main/yt-playlist-stats.user.js) · [Catalog](https://chirag127.github.io/userscripts/)
+
 # YT Playlist Stats
 
 How long is this playlist, really? And when would you be done with it?
