@@ -47,6 +47,43 @@ Follow the [install guide](https://github.com/chirag127/userscript-install-guide
 `@require`s [yt-core-lib](https://github.com/chirag127/yt-core-lib), which is never installed
 on its own.
 
+## Run
+
+Open a playlist page or a watch page with the playlist panel. Click **Stats** on the shared
+toolbar. The toolbar mounts again after in-app navigation (`yt-navigate-finish`,
+`yt-page-data-updated`).
+
+## Configuration
+
+Userscript menu > `Settings…` opens the shared settings popup. Script keys:
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `statsChannelTop` | 6 | Channels shown in the mix, clamped to 1-20 |
+| `statsFinishSpeed` | 1 | Speed used by the finish-by clock (1, 1.25, 1.5, 2) |
+| `statsAutoDeepScan` | off | Run the API deep scan when the panel opens |
+
+The script is off when the core feature flag `stats` is disabled.
+
+## Test
+
+There is no automated test suite. Static checks:
+
+```bash
+node --check yt-playlist-stats.user.js
+grep -c "GM_registerMenuCommand(" yt-playlist-stats.user.js   # 1
+grep -c "innerHTML" yt-playlist-stats.user.js                 # 0
+```
+
+Then compare the numbers against a real playlist.
+
+## Project layout
+
+- `yt-playlist-stats.user.js` - the whole userscript
+- `AGENTS.md` - rules for agents and contributors
+- `okf/` - durable knowledge bundle (architecture, commands, decisions)
+- `LICENSE` - MIT
+
 ## Docs
 
-Collection documentation is single-sourced in the workspace bundle: `c:\ws\docs\okf\`.
+See [okf/index.md](okf/index.md).
