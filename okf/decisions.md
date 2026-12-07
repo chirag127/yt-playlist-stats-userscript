@@ -17,6 +17,6 @@ generated: {by: claude-code, at: 2026-12-07}
 - **Totals can be a floor.** Rows without a duration are reported, not counted as zero.
 - **AI grants stay.** `GM_xmlhttpRequest` and `@connect *` support the shared AI section
   in settings.
-- **onSave merge.** Core `openSettings` drops unknown keys, so `onSave` merges the
-  previous settings back in.
+- **onSave merge.** Core 1.3.0 `openSettings` dropped unknown keys, so `onSave` merges the
+  previous settings back in. The pinned core 1.4.0 keeps them, so the merge is now defensive.
 - **One menu entry, no innerHTML.** Enforced by the commands in [commands](commands.md).
