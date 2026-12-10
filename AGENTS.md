@@ -1,7 +1,6 @@
-# AGENTS.md — YT Playlist Stats
+# yt-playlist-stats
 
-Read the collection rules first: [`../AGENTS.md`](../AGENTS.md). Documentation lives once in
-`c:\ws\docs\okf\` — do not create an `okf/` copy here.
+Read the collection [AGENTS.md](../../AGENTS.md) first.
 
 ## What this repo is
 
@@ -14,7 +13,7 @@ One userscript, one job: report the duration and composition of a playlist. Read
 3. **Shared toolbar and shared panel only.** No custom bar or second panel.
 4. **Reads only.** No playlist writes, no reordering, no removal. This script never calls a
    write endpoint.
-5. **Core is required, pinned:** `@require …/yt-core-lib-1.3.0.js`. Duration parsing is
+5. **Core is required, pinned:** `@require …/yt-core-lib-1.4.0.js`. Duration parsing is
    `Ytk.parseDuration`; the API read is `Ytk.enumeratePlaylist`. Do not reimplement either.
 
 ## Why the code looks the way it does
@@ -51,3 +50,11 @@ grep -c "innerHTML" yt-playlist-stats.user.js                 # must be 0
 Then check the numbers against a real playlist: total seconds should match the sum of the
 visible durations, and the deep scan count should match the playlist's own "N videos" label for
 a playlist without duplicates. Static checks alone are not a live test.
+
+## Why this file remains
+
+These rules preserve this script's platform-specific behavior and compatibility boundaries; the collection guide does not define them.
+
+## Local syntax check
+
+Run `node --check yt-playlist-stats.user.js` from this repository. This checks syntax, not installed or live-site behavior.
